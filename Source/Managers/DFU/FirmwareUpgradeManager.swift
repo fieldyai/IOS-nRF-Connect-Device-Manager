@@ -664,7 +664,7 @@ public class FirmwareUpgradeManager: FirmwareUpgradeController, ConnectionObserv
                 // to allow us to modify the image in the secondary slot.
                 if secondary.confirmed {
                     guard let primary = responseImages.first(where: {
-                        $0.image == image.image && $0.slot == image.slot
+                        $0.image == image.image && $0.slot == 0
                     }) else { return }
                     log(msg: "Secondary slot of image \(image.image) is already confirmed", atLevel: .warning)
                     log(msg: "Confirming image \(primary.image) (slot: \(primary.slot))...", atLevel: .verbose)
